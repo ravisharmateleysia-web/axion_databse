@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: azion-postgres
+spec:
+  selector:
+    matchLabels:
+      app: Azion-postgres
+  replicas : 2
+  template:
+    metadata:
+      labels:
+        app: Azion-postgres
+    spec:
+      containers:
+      - name: azion-postgres
+        image: postgres:latest
+       
+        ports:
+        - containerPort: 5432
+        
+        env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
